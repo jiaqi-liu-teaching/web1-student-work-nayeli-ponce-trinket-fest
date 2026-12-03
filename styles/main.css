@@ -351,7 +351,7 @@ styles for Index page
     position: absolute;
     width: 200px;
     height: auto;
-    top: 700px;
+    top: 688px;
     right: 80px;
     z-index: 2;
     transform: rotate(15deg);
@@ -553,6 +553,11 @@ styles for Vendors page
     border-radius: 40px;
 }
 .vendor-image {
+    width: 100%;
+    height: auto;
+}
+.vendor-image img {
+    display: block;
     width: 100%;
     height: auto;
 }
@@ -892,7 +897,7 @@ styles for Vendors page
     position: absolute;
     width: 300px;
     height: auto;
-    top: 50px;
+    top: 0;
     left: 70px;
     transform: rotate(-8deg);
     z-index: 2;

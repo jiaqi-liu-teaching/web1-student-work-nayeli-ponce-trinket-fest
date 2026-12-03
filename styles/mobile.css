@@ -76,14 +76,37 @@ header nav a {
     isolation: isolate;
     padding: 64px var(--page-padding);
     text-align: center;
+
+    padding-top: calc(64px + 100vw * 112 / 1510);
+    padding-bottom: calc(64px + 100vw * 112 / 1510);
 }
 .highlights .organic-shape {
     display: block;
     top: 0;
     width: 100%;
-    height: 100%;
+    height: auto;
     z-index: -1;
     transform: none;
+}
+.highlights::before {
+    content: "";
+    position: absolute;
+    top: calc(100vw * 140 / 1510 - 1px);
+    right: 0;
+    bottom: calc(100vw * 140 / 1510 - 1px);
+    left: 0;
+    background: #C6E165;
+    z-index: -1;
+}
+.highlights::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100vw * 140 / 1510);
+    background: url("../images/home-organicshape-bottom.svg") center / 100% 100% no-repeat;
+    z-index: -1;
 }
 .highlights h1 { margin: 0 0 40px; color: #770534; }
 .highlight-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--content-gap); }
@@ -91,8 +114,8 @@ header nav a {
 .highlight-text { margin-top: 40px; padding: 0; }
 .highlight-text h2 { margin: 0 0 16px; }
 .highlight-text p { margin: 0; }
-.star { width: 80px; top: 0; left: var(--sticker-inset); transform: translateY(-50%) rotate(15deg); }
-.highlight-heart img { width: 64px; top: auto; bottom: 0; right: var(--sticker-inset); transform: translateY(50%) rotate(15deg); }
+.star { width: 80px; top: calc(100vw * 90 / 1510); left: var(--sticker-inset); transform: translateY(-50%) rotate(15deg); }
+.highlight-heart img { width: 64px; top: auto; bottom: 12px; right: var(--sticker-inset); transform: translateY(50%) rotate(15deg); }
 .event {
     display: flex;
     flex-direction: column;
@@ -129,8 +152,8 @@ header nav a {
 .vendor-name { min-height: 0; padding: 20px; }
 .vendor-name h3 { font-size: 20px; }
 .back-to-top { margin: 0; padding: 0 var(--page-padding) var(--section-gap); }
-.vendors-bow { width: 220px; }
-.back-to-top p { top: 36px; font-size: 18px; }
+.vendors-bow { width: 180px; }
+.back-to-top p { top: 29px; font-size: 16px; }
 
 /* Schedule: time, details and the registration sticker stack without overlap. */
 .schedule-day { position: relative; padding: 0 var(--page-padding) var(--section-gap); margin: 48px 0 0; }
@@ -154,15 +177,28 @@ header nav a {
 .ticket-card h3 { margin: 0 0 16px; font-size: 32px; }
 .ticket-card p { margin: 0 0 28px; font-size: 18px; }
 .ticket-select { min-height: 48px; padding: 12px 32px; font-size: 16px; margin: auto 0 0; }
-.ticket-includes { isolation: isolate; padding: 64px var(--page-padding); margin: 0 0 var(--section-gap); }
-.tickets-organicshape { top: 0; width: 100%; height: 100%; z-index: -1; }
+.ticket-includes { isolation: auto; padding: 64px var(--page-padding); margin: 0; z-index: auto; }
+.tickets-organicshape { top: 0; width: 100%; height: auto; z-index: 0; }
+.ticket-includes::before {
+    content: "";
+    position: absolute;
+    top: calc(100vw * 140 / 1538 - 1px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: #EBBCEF;
+    z-index: 0;
+}
+.tickets-footer .footer-border { z-index: 2; }
+.ticket-includes > h2, .ticket-includes .includes-list { position: relative; z-index: 1; }
+.ticket-includes .tickets-bow, .ticket-includes .tickets-star { z-index: 3; }
 .ticket-includes h2 { font-size: 26px; margin: 0 0 40px; padding: 0; }
 .includes-list { flex-direction: column; gap: 28px; width: min(100%, 300px); margin-inline: auto; text-align: left; }
 .includes-column { gap: 28px; }
 .includes-item { align-items: flex-start; gap: 12px; }
 .includes-item img { flex: 0 0 26px; width: 26px; height: 26px; }
 .includes-item p { margin: 0; font-size: 16px; line-height: 1.6; }
-.tickets-bow { width: 112px; top: 0; left: calc(var(--sticker-inset) + 4px); transform: translateY(-50%) rotate(-8deg); }
+.tickets-bow { width: 112px; top: calc(100vw * 90 / 1538); left: calc(var(--sticker-inset) + 4px); transform: translateY(-50%) rotate(-8deg); }
 .tickets-star { width: 80px; right: calc(var(--sticker-inset) + 4px); bottom: 0; transform: translateY(50%) rotate(20deg); }
 
 /* Footer follows the same single-column page alignment. */
