@@ -1,0 +1,52 @@
+/* Stickers lift from the page on hover; existing colors and silhouettes stay intact. */
+:where(.makers-button, .tickets-button, .back-to-top a, .ticket-select) {
+    transform-origin: 50% 85%;
+    transition: translate 220ms ease, rotate 260ms ease, scale 220ms ease, filter 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :where(.makers-button, .tickets-button, .back-to-top a, .ticket-select):hover {
+        translate: 0 -4px;
+        rotate: -2deg;
+        scale: 1.025;
+        filter: drop-shadow(3px 5px 0 rgb(119 5 52 / 24%));
+    }
+    :where(.makers-button, .tickets-button, .back-to-top a, .ticket-select):active {
+        translate: 0 0;
+        rotate: 0deg;
+        scale: .98;
+    }
+    header nav a {
+        transition: scale 180ms ease, rotate 180ms ease;
+    }
+    header nav a:hover { scale: 1.06; rotate: -3deg; }
+}
+:where(.makers-button, .tickets-button, .back-to-top a):focus-visible {
+    outline: 3px dashed #770534;
+    outline-offset: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-sticker-idle="sway"][data-sticker-visible] {
+        animation: sticker-sway 7s ease-in-out infinite;
+        animation-delay: var(--sticker-phase, 0s);
+    }
+    [data-sticker-idle="bob"][data-sticker-visible] {
+        animation: sticker-bob 6s ease-in-out infinite;
+        animation-delay: var(--sticker-phase, 0s);
+    }
+    [data-sticker-idle][data-sticker-paused] { animation-play-state: paused; }
+}
+/* Individual rotation preserves each sticker's original CSS transform. */
+@keyframes sticker-sway {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+}
+@keyframes sticker-bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-sticker-idle] { animation: none !important; }
+    :where(.makers-button, .tickets-button, .back-to-top a, .ticket-select), header nav a {
+        transition: none;
+    }
+}

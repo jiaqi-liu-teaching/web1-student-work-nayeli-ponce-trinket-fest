@@ -1,0 +1,182 @@
+/* One-column layout for phones and small screens (up to 749px). */
+:root {
+    --page-padding: 20px;
+    --section-gap: 80px;
+    --content-gap: 32px;
+    --sticker-inset: calc(var(--page-padding) + 16px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { width: 100%; }
+h1 { font-size: clamp(26px, 6vw, 34px); line-height: 1.2; }
+h2 { font-size: 24px; line-height: 1.25; }
+p { font-size: 16px; line-height: 1.6; }
+img { max-width: 100%; }
+
+/* A compact navigation row, with every link available without a menu. */
+header {
+    width: 100%;
+    min-height: 76px;
+    padding: 12px var(--page-padding);
+    gap: 16px;
+}
+header > a { width: auto; flex: 0 0 auto; position: relative; z-index: 2; }
+header > a img { display: block; width: auto; height: 48px; }
+header nav { width: auto; flex: 1; justify-content: flex-end; gap: clamp(10px, 3vw, 24px); }
+header nav a {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    text-align: center;
+}
+.header-border { top: calc(100% - 1px); pointer-events: none; }
+
+/* Banners are image-led, not viewport-height, on phones. */
+.hero { height: auto; }
+.hero > img:first-child,
+.hero-vendors .banner-media > img:first-child,
+.hero-schedule > img:first-child,
+.hero-tickets > img:first-child {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+}
+.hero .button { width: 72px; top: 24%; left: var(--sticker-inset); }
+.hero .bow { width: 112px; top: auto; bottom: 0; right: calc(var(--sticker-inset) + 4px); transform: translateY(50%) rotate(26deg); }
+.vendors-star { width: 80px; top: 100%; right: var(--sticker-inset); }
+
+/* One consistent rhythm between all main content sections. */
+.intro, .vendors-intro, .schedule-intro, .tickets-intro {
+    padding: var(--section-gap) var(--page-padding);
+    gap: var(--content-gap);
+}
+.intro > *, .vendors-intro > *, .schedule-intro > *, .tickets-intro > * { margin: 0; }
+.intro p { font-size: 16px; margin: 0; }
+.makers-button, .tickets-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 52px;
+    padding: 12px 24px;
+    border-width: 5px;
+    margin: 0;
+}
+.intro h2, .makers-button h2, .tickets-button h2 { font-size: 20px; }
+
+/* Organic color panels follow the full height of their mobile content. */
+.highlights {
+    isolation: isolate;
+    padding: 64px var(--page-padding);
+    text-align: center;
+}
+.highlights .organic-shape {
+    display: block;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transform: none;
+}
+.highlights h1 { margin: 0 0 40px; color: #770534; }
+.highlight-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--content-gap); }
+.highlight-grid img { display: block; width: 100%; height: auto; }
+.highlight-text { margin-top: 40px; padding: 0; }
+.highlight-text h2 { margin: 0 0 16px; }
+.highlight-text p { margin: 0; }
+.star { width: 80px; top: 0; left: var(--sticker-inset); transform: translateY(-50%) rotate(15deg); }
+.highlight-heart img { width: 64px; top: auto; bottom: 0; right: var(--sticker-inset); transform: translateY(50%) rotate(15deg); }
+.event {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--content-gap);
+    padding: var(--section-gap) var(--page-padding);
+    margin: 0;
+}
+.event-info { flex: none; width: min(100%, 300px); max-width: 100%; min-width: 0; align-self: center; margin: 0 auto; }
+.event-info h1 { font-size: 28px; text-align: center; margin: 0 0 24px; }
+.event-detail { align-items: flex-start; justify-content: flex-start; gap: 12px; margin: 0 0 16px; }
+.event-detail:last-child { margin-bottom: 0; }
+.event-detail img { flex: 0 0 26px; width: 26px; height: 26px; margin-top: 2px; }
+.event-detail p { margin: 0; font-size: 16px; text-align: left; }
+.event-right { width: 100%; }
+.event-photo { display: block; width: 100%; height: auto; }
+.tickets-button-container { width: 100%; margin-top: 8px; }
+
+/* Center readable information blocks while keeping their text aligned. */
+.vendors-intro > p,
+.schedule-intro > p,
+.tickets-intro > p {
+    width: min(100%, 300px);
+    margin-inline: auto;
+    text-align: left;
+}
+
+/* Vendors: the same page inset, with a single stack of cards. */
+.vendor-category { margin: 0; padding: 0 var(--page-padding) var(--section-gap); }
+.category-label { width: fit-content; min-width: 160px; height: auto; min-height: 48px; padding: 10px 24px; margin: 0 auto 32px; font-size: 20px; }
+.vendor-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--content-gap); }
+.vendor-card { width: 100%; min-width: 0; border-radius: 30px; }
+.vendor-image img { display: block; width: 100%; height: auto; }
+.vendor-name { min-height: 0; padding: 20px; }
+.vendor-name h3 { font-size: 20px; }
+.back-to-top { margin: 0; padding: 0 var(--page-padding) var(--section-gap); }
+.vendors-bow { width: 220px; }
+.back-to-top p { top: 36px; font-size: 18px; }
+
+/* Schedule: time, details and the registration sticker stack without overlap. */
+.schedule-day { position: relative; padding: 0 var(--page-padding) var(--section-gap); margin: 48px 0 0; }
+.saturday-title, .sunday-title { width: fit-content; min-width: 180px; padding: 14px 24px; margin: 0 auto 32px; font-size: 24px; }
+.schedule-event { flex-direction: column; min-height: 0; margin: 0 0 var(--content-gap); border-radius: 24px; }
+.schedule-event:last-of-type { margin-bottom: 0; }
+.event-time { width: 100%; padding: 16px 20px; justify-content: flex-start; border-radius: 24px 24px 0 0; }
+.event-time h2 { font-size: 20px; }
+.event-description { width: 100%; padding: 20px; }
+.event-description h3 { font-size: 21px; line-height: 1.3; margin: 0 0 12px; }
+.event-description p { font-size: 16px; line-height: 1.6; }
+.label-container { justify-content: flex-start; margin: 20px 0 0; }
+.label-free, .label-registration { font-size: 14px; padding: 10px 18px; transform: rotate(-3deg); }
+.schedule-heart { width: 68px; top: -40px; left: calc(var(--sticker-inset) + 4px); transform: translateY(-50%) rotate(-20deg); }
+.schedule-button { width: 80px; top: -40px; bottom: auto; right: calc(var(--sticker-inset) + 8px); transform: translateY(-50%) rotate(20deg); }
+
+/* Tickets: fluid cards and a single benefits list. */
+.ticket-options { flex-direction: column; align-items: stretch; gap: var(--content-gap); padding: 0 var(--page-padding) var(--section-gap); }
+.ticket-card { width: 100%; height: auto; min-height: 340px; padding: 32px 24px; border-radius: 30px; }
+.ticket-card h2 { height: auto; min-height: 0; margin: 0 0 24px; font-size: 26px; }
+.ticket-card h3 { margin: 0 0 16px; font-size: 32px; }
+.ticket-card p { margin: 0 0 28px; font-size: 18px; }
+.ticket-select { min-height: 48px; padding: 12px 32px; font-size: 16px; margin: auto 0 0; }
+.ticket-includes { isolation: isolate; padding: 64px var(--page-padding); margin: 0 0 var(--section-gap); }
+.tickets-organicshape { top: 0; width: 100%; height: 100%; z-index: -1; }
+.ticket-includes h2 { font-size: 26px; margin: 0 0 40px; padding: 0; }
+.includes-list { flex-direction: column; gap: 28px; width: min(100%, 300px); margin-inline: auto; text-align: left; }
+.includes-column { gap: 28px; }
+.includes-item { align-items: flex-start; gap: 12px; }
+.includes-item img { flex: 0 0 26px; width: 26px; height: 26px; }
+.includes-item p { margin: 0; font-size: 16px; line-height: 1.6; }
+.tickets-bow { width: 112px; top: 0; left: calc(var(--sticker-inset) + 4px); transform: translateY(-50%) rotate(-8deg); }
+.tickets-star { width: 80px; right: calc(var(--sticker-inset) + 4px); bottom: 0; transform: translateY(50%) rotate(20deg); }
+
+/* Footer follows the same single-column page alignment. */
+footer { padding: 40px var(--page-padding) 24px; }
+.footer-border { bottom: calc(100% - 1px); pointer-events: none; }
+.footer-content { width: 100%; padding: 0; flex-direction: column; align-items: center; gap: 32px; }
+.footer-left, .footer-right { width: 100%; text-align: center; }
+.footer-left > img { width: 200px; max-width: 100%; }
+.footer-text { font-size: 13px; line-height: 1.6; }
+.footer-left > p { margin: 12px 0 0; }
+.footer-right p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.socials { gap: 16px; margin-top: 20px; }
+.socials img { width: 32px; height: 32px; }
+.copyright { width: 100%; margin: 32px 0 0; }
+@media (min-width: 480px) {
+    :root { --page-padding: 28px; }
+}

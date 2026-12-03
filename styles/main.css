@@ -1,0 +1,929 @@
+@font-face 
+{font-family: "NunitoSans-VariableFont"; src:url("../fonts/nunitosans-vraiablefont.woff2") format("woff2"),
+    url("../fonts/nunitosans-variablefont.woff") format("woff"); font-display: swap; }
+    p{font-family: "NunitoSans-VariableFont", sans-serif;}
+nav,h1,h2 {  font-family: "Fraunces", serif;}
+
+/* ==========================
+general styling for all pages
+============================ */
+ body{
+    margin: 0px;
+    background-color: #1F1F1F;
+}
+
+/* accent color and navigation/footer color */
+.pink {
+    color: #FF8FA2;
+}
+
+/* dark red text to go over lighter colors */
+.dark-red-text {
+    color: #770534;
+}
+
+/* white text to go over black background */
+.white-text {
+    color: #F4EFEF;
+}
+
+/* accent color */
+.purple {
+    color: #EBBCEF;
+}
+
+/*  accent color */
+.blue {
+    color: #90BDF2;
+}
+
+/* accent color */
+.green {
+    color: #C6E165;
+}
+
+/* button color */
+.yellow {
+    color: #FFE088;
+}
+
+/* button outline color */
+.dark-yellow {
+    color: #FEC26C;
+}
+a{
+    color:#770534;
+    font-size: 20px;
+    text-decoration: none;
+}
+h1{ 
+    font-size: 30px;
+}
+h2{ 
+    font-size: 25px;
+}
+p{
+    font-size: 20px;
+}
+img{
+    width: 100%;
+}
+
+/* header styles */
+header{ 
+    position: relative;
+    width: calc (100% - 80px);
+    background-color:#FF8FA2;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header a {
+    width: 15%;
+}
+header a img{
+    width: 30%;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    width: 40%;
+}
+.header-border {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+}
+
+nav a {
+    width: 33.3%;
+    align-items: center;
+    text-align: right;
+    font-size: 18px;
+}
+
+/* Compact desktop header; keep the existing tablet and phone layouts. */
+@media screen and (min-width: 1200px) {
+    header {
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--desktop-header-height, 64px);
+        padding: 8px 40px;
+    }
+    /* Small optical correction toward the scallops, within the header padding. */
+    header > a,
+    header > nav > a {
+        position: relative;
+        z-index: 2;
+        translate: 0 10px;
+    }
+    header > a {
+        display: flex;
+        align-items: center;
+    }
+    header > a img {
+        display: block;
+        width: auto;
+        height: 56px;
+    }
+    .header-border {
+        display: block;
+        top: calc(100% - 1px);
+        height: auto;
+        pointer-events: none;
+    }
+}
+
+/* footer styles */
+footer{
+    background-color:#FF8FA2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 30px 0px;
+    margin: 0;
+}
+.footer-text {
+    font-size: 15px;
+}
+ .footer-border {
+    position: absolute;
+    left: 0;
+    bottom: 97%;
+    width: 100%;
+    height: auto;
+    z-index: 5;
+    transform: rotate(180deg);
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 0 20px;
+    
+}
+.footer-left{
+    text-align: center;
+}
+.footer-left > img {
+    width: 80%;
+    max-width: 255px;
+}
+.footer-right{
+    text-align: left;
+}
+.footer-right p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+.copyright{
+    width: 90%;
+    text-align: center;
+    margin: 20px auto 0;
+}
+.socials{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+.socials img{
+    width: 35px;
+    height:35px;
+
+}
+
+/* Align the desktop footer artwork and text with the shared 40px page inset. */
+@media screen and (min-width: 1200px) {
+    .footer-content {
+        width: calc(100% - 80px);
+    }
+    .footer-left {
+        text-align: left;
+    }
+    .footer-left > img {
+        display: block;
+        width: 210px;
+    }
+    .footer-left .socials {
+        justify-content: flex-start;
+    }
+}
+
+/* ==========================
+styles for Index page
+============================ */
+/* hero section  */
+.hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+
+}
+ .button {
+    position: absolute;
+    width: 200px;
+    top: 300px;
+    left: 48px;
+}
+.bow {
+    position: absolute;
+    width: 250px;
+    top: 660px;
+    right: 80px;
+    transform: rotate(26deg);
+} 
+
+/* Desktop opening screen: header plus banner fills the viewport. */
+@media screen and (min-width: 1200px) {
+    :root {
+        --desktop-header-height: 64px;
+    }
+    .hero {
+        height: calc(100vh - var(--desktop-header-height));
+        height: calc(100svh - var(--desktop-header-height));
+    }
+    .hero > img:first-child,
+    .hero-vendors .banner-media > img:first-child,
+    .hero-schedule > img:first-child,
+    .hero-tickets > img:first-child {
+        display: block;
+        width: 100%;
+        height: calc(100vh - var(--desktop-header-height));
+        height: calc(100svh - var(--desktop-header-height));
+        object-fit: cover;
+        object-position: center;
+    }
+    .hero .button {
+        top: 35%;
+        width: clamp(120px, 14vw, 200px);
+    }
+    .hero .bow {
+        top: auto;
+        bottom: -45px;
+        width: clamp(150px, 17vw, 250px);
+    }
+}
+
+/* introduction */
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px
+}
+
+.intro p {
+    margin: 30px 0 30px;
+    font-size: 20px;
+}
+.intro h2 {
+    font-size: 25px;
+}
+.makers-button {
+    background-color:#FFE088;
+    padding: 20px 40px;
+    border: 8px solid #FEC26C;
+    border-radius: 40px;
+    text-decoration: none;
+}
+ .makers-button h2 {
+    margin: 0;
+}
+
+/* highlights */
+.highlights {
+    position: relative;
+    padding: 40px;
+    text-align: center;
+}
+.highlights h1 {
+    margin: 55px 0 40px 0
+}
+.highlight-text {
+    margin-top: 50px;
+    position: relative;
+}
+
+.organic-shape {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    left: 0;
+    top: 15%;
+    z-index: -1;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    
+}
+.highlight-grid img {
+    width: 100%;
+    height: auto;
+}
+
+.star {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    top: -10px;
+    left: 72px;
+    transform: rotate(15deg);
+    z-index: 2;
+}
+
+.highlight-heart img {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    top: 700px;
+    right: 80px;
+    z-index: 2;
+    transform: rotate(15deg);
+
+}
+
+/* Extra breathing room below the desktop highlight copy, within the green shape. */
+@media screen and (min-width: 1200px) {
+    .highlights h1 {
+        margin-bottom: 80px;
+    }
+    .highlight-text {
+        padding-bottom: 40px;
+    }
+    .highlights .organic-shape {
+        transform: scaleY(1.08);
+        transform-origin: center top;
+    }
+}
+
+/* event section */
+.event {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 100px;
+    margin-top: 160px;
+    margin-bottom: 80px;
+}
+
+@media screen and (min-width: 1200px) {
+    .event {
+        margin-top: 120px;
+    }
+}
+
+
+
+.event-info {
+    flex: 1;
+}
+
+.event-info h1 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.event-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.event-detail img {
+    width: 30px;
+}
+
+.event-detail p {
+    margin: 10px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.event-right {
+    width: 35%;
+    text-align: center;
+}
+
+.event-photo {
+    width: 100%; 
+    height: auto;
+
+}
+
+@media screen and (min-width: 1200px) {
+    .event-info {
+        min-width: 0;
+    }
+    .event-right {
+        width: calc((100% - 40px) / 2);
+    }
+    .event .tickets-button-container {
+        margin-top: 40px;
+    }
+}
+
+.tickets-button-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.tickets-button {
+    display: flex;
+    width: fit-content;
+    background-color: #FFE088;
+    padding: 20px 40px;
+    margin: 20px 0 30px;
+    border: 8px solid #FEC26C;
+    border-radius: 40px;
+    text-decoration: none;
+}
+
+.tickets-button h2 {
+    margin: 0;
+}
+
+@media screen and (min-width: 1200px) {
+    .makers-button,
+    .tickets-button {
+        padding: 16px 32px;
+        border-width: 7px;
+    }
+    .makers-button h2,
+    .tickets-button h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==========================
+styles for Vendors page
+============================ */
+.hero-vendors {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.vendors-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px
+}
+
+.banner-media { position: relative; }
+.banner-media > img:first-child { display: block; height: auto; }
+
+.vendors-star {
+    position: absolute;
+    width: 250px;
+    height: auto;
+    top: 100%;
+    right: 95px;
+    transform: translateY(-50%) rotate(20deg);
+    z-index: 2;
+}
+
+/* vendor cards */
+.vendor-category {
+    margin: 150px 40px;
+}
+.category-label {
+    width: 180px;
+    height: 55px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 40px;
+    margin: 0 auto 50px;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+}
+
+.keychain-category {
+    background-color: #FFE088;
+    color: #770534;
+}
+
+.decor-category {
+    background-color: #C6E165;
+    color: #770534;
+}
+.jewelry-category {
+    background-color: #90BDF2;
+    color: #770534;
+}
+.vendor-row {
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+}
+.sticker-category {
+    background-color: #EBBCEF;
+    color: #770534;
+}
+
+.vendor-card {
+    flex: 1;
+    min-width: 0;
+    background-color: #F4EFEF;
+    border-radius: 40px;
+}
+.vendor-image {
+    width: 100%;
+    height: auto;
+}
+
+.vendor-name {
+    padding: 24px 24px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.vendor-name h3 {
+    color: #770534;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0;
+}
+
+
+/* Back to Top button */
+.back-to-top {
+    display: flex;
+    justify-content: center;
+    margin: 150px 0;
+}
+
+.back-to-top a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+}
+
+.vendors-bow {
+    width: 300px;
+    height: auto;
+}
+
+.back-to-top p {
+    position: absolute;
+    color: #770534;
+    top: 50px;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+
+/* ==========================
+   styles for Schedule page
+============================ */
+.hero-schedule {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.schedule-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+}
+
+/* Saturday Schedule */
+.schedule-heart {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    top: 1040px;
+    left: 200px;
+    transform: rotate(-20deg);
+    z-index: 2;
+}
+.schedule-day {
+    padding: 30px;
+    margin: 120px 40px;
+}
+
+.saturday-title {
+    background-color: #C6E165;
+    color: #770534;
+    width: 240px;
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 0 auto 90px;
+}
+
+.schedule-event {
+    display: flex;
+    align-items: stretch;
+    background-color: #90BDF2;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    min-height: 120px;
+}
+
+/* Time on the left */
+.event-time {
+    background-color: #F4EFEF;
+    width: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 0;
+    border-radius: 25px 0 0 25px;
+    color: #770534;
+}
+.event-time h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Event information on the right */
+.event-description {
+    width: 75%;
+    padding: 25px 25px;
+    position: relative;
+    color: #770534;
+}
+
+.event-description h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    margin: 5px 0 20px;
+}
+
+.event-description p {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Free and registration labels */
+.label-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -50px;
+    margin-right: 20px;
+}
+
+.label-registration {
+    background-color: #FF8FA2;
+    color: #770534;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: 'Fraunces', serif;
+    text-align: center;
+    font-size: 15px;
+    transform: rotate(-8deg);
+}
+
+.label-free {
+    background-color: #FFE088;
+    color: #770534;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: 'Fraunces', serif;
+    text-align: center;
+    font-size: 15px;
+    transform: rotate(-8deg);
+}
+
+/* Sunday Schedule */
+.sunday-title {
+    background-color: #EBBCEF;
+    color: #770534;
+    width: 240px;
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 0 auto 90px;
+}
+
+.schedule-button {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    bottom: 1550px;
+    right: 200px;
+    transform: rotate(20deg);
+    z-index: 2;
+}
+
+/* ==========================
+   styles for Tickets page
+============================ */
+.hero-tickets {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    }
+
+    .tickets-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+}
+
+/* ticket options */
+.ticket-options {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 150px 40px 50px;
+}
+
+.ticket-card {
+    width: 350px;
+    height: 450px;
+    border-radius: 30px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #770534;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.general-admission {
+    background-color: #C6E165;
+}
+
+.weekend-pass {
+    background-color: #FFE088;
+}
+
+.vip-pass {
+    background-color: #90BDF2;
+}
+
+.ticket-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin: 30px 0 20px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ticket-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin: 25px 0 15px;
+}
+
+.ticket-card p {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 18px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+/* select label */
+.ticket-select {
+    background-color: #FF8FA2;
+    color: #770534;
+    border-radius: 30px;
+    padding: 12px 35px;
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 16px;
+    margin-top: auto;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* every pass includes info */
+.ticket-includes {
+    position: relative;
+    padding: 240px 40px 80px;
+    margin: 100px 0 110px;
+    color: #770534;
+}
+
+ .tickets-organicshape {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    top: -20px;
+    left: 0;
+    z-index: -1;
+}
+
+
+.ticket-includes h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    text-align: center;
+    margin: 0 0 70px;
+    z-index: 1;
+}
+
+.includes-list {
+    display: flex;
+    justify-content: center;
+    gap: 250px;
+    z-index: 1;
+}
+
+.includes-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.includes-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.includes-item img {
+    width: 30px;
+    height: 30px;
+}
+
+.includes-item p {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+.tickets-bow {
+    position: absolute;
+    width: 300px;
+    height: auto;
+    top: 50px;
+    left: 70px;
+    transform: rotate(-8deg);
+    z-index: 2;
+}
+
+.tickets-star {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    right: 92px;
+    bottom: -30px;
+    transform: rotate(20deg);
+    z-index: 2;
+}
+
+/* Consistent spacing beneath every desktop banner. */
+@media screen and (min-width: 1200px) {
+    .intro,
+    .vendors-intro,
+    .schedule-intro,
+    .tickets-intro {
+        padding: 100px 40px;
+    }
+    .vendors-intro > p:last-child,
+    .tickets-intro > p:last-child {
+        margin-bottom: 0;
+    }
+    .tickets-intro + .ticket-options {
+        padding-top: 50px;
+    }
+    .vendors-intro + .vendor-category {
+        margin-top: 50px;
+    }
+}
