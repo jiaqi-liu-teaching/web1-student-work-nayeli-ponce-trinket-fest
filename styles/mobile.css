@@ -3,7 +3,7 @@
     --page-padding: 20px;
     --section-gap: 80px;
     --content-gap: 32px;
-    --sticker-inset: calc(var(--page-padding) + 16px);
+    --sticker-inset: var(--page-padding);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { width: 100%; }
@@ -203,7 +203,12 @@ header nav a {
 
 /* Footer follows the same single-column page alignment. */
 footer { padding: 40px var(--page-padding) 24px; }
-.footer-border { bottom: calc(100% - 1px); pointer-events: none; }
+.footer-border {
+    display: block;
+    bottom: calc(100% - 1px);
+    height: auto;
+    pointer-events: none;
+}
 .footer-content { width: 100%; padding: 0; flex-direction: column; align-items: center; gap: 32px; }
 .footer-left, .footer-right { width: 100%; text-align: center; }
 .footer-left > img { width: 200px; max-width: 100%; }
